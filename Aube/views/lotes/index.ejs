@@ -1,0 +1,63 @@
+<%- include('../partials/head', { titulo: 'Entrada e Lotes' }) %>
+<%- include('../partials/navbar', { user, active: 'lotes' }) %>
+
+<div class="container pb-5">
+  <div class="card p-4 mb-4">
+    <h5 class="mb-3">Cadastrar Entrada por Lote (Admin)</h5>
+    <form action="/lotes" method="POST" class="row g-3 align-items-end">
+      <div class="col-12 col-md-3">
+        <label class="form-label" for="clienteId">Cliente</label>
+        <select class="form-select" id="clienteId" name="clienteId" required>
+          <% clientes.forEach(c => { %>
+            <option value="<%= c._id %>"><%= c.nome %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-12 col-md-3">
+        <label class="form-label" for="produtoId">Produto</label>
+        <select class="form-select" id="produtoId" name="produtoId" required>
+          <% produtos.forEach(p => { %>
+            <option value="<%= p._id %>"><%= p.nome %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="quantidade">Quantidade</label>
+        <input class="form-control" type="number" id="quantidade" name="quantidade" min="1" required />
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="data">Data Entrada</label>
+        <input class="form-control" type="date" id="data" name="data" value="<%= hoje %>" required />
+      </div>
+      <div class="col-12 col-md-2">
+        <button class="btn btn-aube w-100" type="submit">Gerar Lote</button>
+      </div>
+    </form>
+    <div class="form-text mt-2">Lote gerado automaticamente no back-end (ex.: <code>AUBE001</code>, <code>AUBE002</code>).</div>
+  </div>
+
+  <div class="card p-4">
+    <h5 class="mb-3">Lotes Registrados</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr><th>Lote</th><th>Cliente</th><th>Produto</th><th>Qtd.</th><th>Data</th></tr>
+        </thead>
+        <tbody>
+          <% lotes.forEach(l => { %>
+            <tr>
+              <td><span class="badge text-bg-dark"><%= l.lote %></span></td>
+              <td><%= l.clienteNome %></td>
+              <td><%= l.produtoNome %></td>
+              <td><%= l.quantidade %></td>
+              <td><%= l.data %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

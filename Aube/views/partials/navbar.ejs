@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-aube mb-4">
+  <div class="container">
+    <a class="navbar-brand fw-bold" style="letter-spacing:3px;" href="/dashboard">AUBE</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAube">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navAube">
+      <ul class="navbar-nav me-auto gap-1">
+        <li class="nav-item">
+          <a class="nav-link <%= active === 'dashboard' ? 'active' : '' %>" href="/dashboard">Visão Geral</a>
+        </li>
+        <% if (user && user.role === 'admin') { %>
+          <li class="nav-item">
+            <a class="nav-link <%= active === 'produtos' ? 'active' : '' %>" href="/produtos">Produtos & Preços</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= active === 'lotes' ? 'active' : '' %>" href="/lotes">Entrada / Lotes</a>
+          </li>
+        <% } %>
+        <li class="nav-item">
+          <a class="nav-link <%= active === 'relatorios' ? 'active' : '' %>" href="/relatorios">Relatórios</a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 text-white small">
+        <span><%= user.nome %></span>
+        <span class="badge bg-warning text-dark">
+          <%= user.role === 'admin' ? 'Administrador' : 'Usuário' %>
+        </span>
+        <form action="/logout" method="POST" class="m-0">
+          <button class="btn btn-sm btn-outline-light" type="submit">Sair</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
